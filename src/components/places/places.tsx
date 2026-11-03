@@ -1,50 +1,25 @@
-type PlacesProps = {
-  count: number;
+import {PlaceCard} from '../place-card/place-card.tsx';
+import {TPlaceCard} from '../../types/place-card.ts';
+import React from 'react';
+
+type OfferProps = {
+  places: TPlaceCard[];
 };
 
-export const Places = ({count}: PlacesProps): JSX.Element => {
-  const places = Array.from({length: count}, () => '');
+export const Places = ({places}: OfferProps): JSX.Element => {
+  const [activeId, setActiveId] = React.useState(1);
   return (
     <div className="cities__places-list places__list tabs__content">
-      {places.map((_, index) => {
-        const keyValue = `place- ${index}`;
-        return (
-          <article className="cities__card place-card" key={keyValue}>
-            <div className="place-card__mark">
-              <span>Premium</span>
-            </div>
-            <div className="cities__image-wrapper place-card__image-wrapper">
-              <a href="#">
-                <img className="place-card__image" src="../../../markup/img/apartment-01.jpg" width="260" height="200" alt="Place image"/>
-              </a>
-            </div>
-            <div className="place-card__info">
-              <div className="place-card__price-wrapper">
-                <div className="place-card__price">
-                  <b className="place-card__price-value">&euro;120</b>
-                  <span className="place-card__price-text">&#47;&nbsp;night</span>
-                </div>
-                <button className="place-card__bookmark-button button" type="button">
-                  <svg className="place-card__bookmark-icon" width="18" height="19">
-                    <use xlinkHref="#icon-bookmark"></use>
-                  </svg>
-                  <span className="visually-hidden">To bookmarks</span>
-                </button>
-              </div>
-              <div className="place-card__rating rating">
-                <div className="place-card__stars rating__stars">
-                  <span style={{ width: '80%' }}></span>
-                  <span className="visually-hidden">Rating</span>
-                </div>
-              </div>
-              <h2 className="place-card__name">
-                <a href="#">Beautiful &amp; luxurious apartment at great location</a>
-              </h2>
-              <p className="place-card__type">Apartment</p>
-            </div>
-          </article>
-        );
-      })}
+      {places.map((place) => (
+        <PlaceCard
+          place={place}
+          activeId={activeId}
+          key={place.id}
+          onEnter={() => setActiveId(place.id)}
+          onLeave={() => setActiveId(-1)}
+        />
+      )
+      )}
     </div>
   );
 };

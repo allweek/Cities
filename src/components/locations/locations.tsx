@@ -1,21 +1,18 @@
 type LocationsProps = {
-  count: number;
+  locations: string[];
 };
 
-export const Locations = ({count}: LocationsProps): JSX.Element => {
-  const locations = Array.from({length: count}, () => '');
-  return (
-    <ul className="locations__list tabs__list">
-      {locations.map((_, index) => {
-        const keyValue = `location- ${index}`;
-        return (
-          <li className="locations__item" key={keyValue}>
-            <a className="locations__item-link tabs__item" href="#">
-              <span>Paris</span>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  );
-};
+export const Locations = ({locations}: LocationsProps): JSX.Element => (
+  <ul className="locations__list tabs__list">
+    {locations.map((location, index) => {
+      const keyValue = `location- ${index}`;
+      return (
+        <li className="locations__item" key={keyValue}>
+          <a className="locations__item-link tabs__item" href="#">
+            <span>{location}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+);

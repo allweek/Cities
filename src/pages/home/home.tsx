@@ -1,13 +1,18 @@
 import {Locations} from '../../components/locations/locations.tsx';
 import {Places} from '../../components/places/places.tsx';
+import {places} from '../../mocks/place-card.ts';
 
-export function Home(): JSX.Element {
+interface HomeProps {
+  locations: string[];
+}
+
+export function Home({locations}: HomeProps): JSX.Element {
   return (
     <>
       <h1 className="visually-hidden">Cities</h1>
       <div className="tabs">
         <section className="locations container">
-          <Locations count={6}/>
+          <Locations locations={locations} />
         </section>
       </div>
       <div className="cities">
@@ -31,7 +36,7 @@ export function Home(): JSX.Element {
               </ul>
             </form>
             <div className="cities__places-list places__list tabs__content">
-              <Places count={6}/>
+              <Places places={places}/>
             </div>
           </section>
           <div className="cities__right-section">
