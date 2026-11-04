@@ -1,20 +1,18 @@
 import {Link} from 'react-router-dom';
-import {AuthorizationStatus} from '../../shared/const.ts';
-import PrivateRoute from '../private-route/private-route.tsx';
 
-export const Header = () => {
-  return (
+export const Header = () =>
+  (
     <header className="header">
       <div className="container">
         <div className="header__wrapper">
           <div className="header__left">
             <Link to='/' className="header__logo-link header__logo-link--active">
               <img className="header__logo" src="/img/logo.svg" alt="6 cities logo" width="81"
-                   height="41"
+                height="41"
               />
             </Link>
           </div>
-         {/*         TODO only authorized user*/}
+          {/*         TODO only authorized user*/}
           <nav className="header__nav">
             <ul className="header__nav-list">
               <li className="header__nav-item user">
@@ -36,4 +34,4 @@ export const Header = () => {
       </div>
     </header>
   );
-}
+

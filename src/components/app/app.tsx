@@ -58,7 +58,7 @@ export function App({offers, reviews, locations}: AppProps): JSX.Element {
                 <Offer
                   offer={firstOffer}
                   reviews={reviews}
-                  onReviewSend={(review) => console.log(review)}
+                  onReviewSend={() => {}}
                 />
               }
             />
